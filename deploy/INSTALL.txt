@@ -5,7 +5,7 @@ zip 根目录解压后:
   app/                         FastAPI 应用（uvicorn app.main:app）
   web/                         大厅与游戏静态页
   requirements.txt
-  family-product.json, INSTALL.txt
+  product.json, INSTALL.txt
   install.bat / install.sh
   service.bat / service.sh
   scripts/                     各平台底层脚本

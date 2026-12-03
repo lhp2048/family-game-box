@@ -3,7 +3,7 @@
   "id": "family_game_box",
   "title": "MX游戏盒子",
   "subtitle": "家用小游戏在线网站",
-  "version": "26.1018.1402",
+  "version": "26.1203.2107",
   "port": 18029,
   "defaultInstallDir": "~/family_game_box",
   "zipNameHint": "family_game_box.zip",
@@ -16,7 +16,7 @@
     "web/yuwen-daily-leaderboard.html",
     "web/css/fgb-theme.css",
     "requirements.txt",
-    "family-product.json",
+    "product.json",
     "INSTALL.txt",
     "install.bat",
     "install.sh",
@@ -45,5 +45,12 @@
     "windows": {
       "serviceScript": "service.bat"
     }
-  }
+  },
+  "preservePaths": [
+    "data",
+    "downloads",
+    "logs",
+    ".env",
+    "site-config.json"
+  ]
 }

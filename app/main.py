@@ -27,7 +27,7 @@ from app.storage import StorageError
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = ROOT / "web"
-MANIFEST_PATH = ROOT / "family-product.json"
+MANIFEST_PATH = ROOT / "product.json"
 
 
 def _load_version() -> str:

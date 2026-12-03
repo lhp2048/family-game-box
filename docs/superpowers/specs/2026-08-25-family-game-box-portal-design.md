@@ -16,7 +16,7 @@
 - 游戏大厅首页，两张卡片：**24 点挑战**、**舒尔特挑战**
 - 舒尔特挑战可玩（3×3～6×6；正序/倒序；休闲/挑战）
 - 24 点挑战可玩（沿用现有 play / 解法库）
-- `family-product.json` + build/pack + `service.bat|sh`，门户可上传安装
+- `product.json` + build/pack + `service.bat|sh`，门户可上传安装
 
 本期不做：Skill / MCP、舒尔特双色变体、账号、排行榜。
 
@@ -73,7 +73,7 @@ FastAPI (app/main.py)
 {
   "status": "running",
   "service": "family_game_box",
-  "version": "<from family-product.json>",
+  "version": "<from product.json>",
   "port": 18029
 }
 ```
@@ -137,7 +137,7 @@ family_game_box/
   generate_html.py         现有解法库生成
   generate_play.py         现有游玩页生成
   solve_24.py / output/    题库数据
-  family-product.json
+  product.json
   deploy/                  INSTALL.txt、service/install、平台脚本
   scripts/                 build / pack / build_and_pack / update_data / clean
   docs/superpowers/...
@@ -148,7 +148,7 @@ family_game_box/
 1. 确保 `output/solutions.txt` 可用（否则提示先 `update_data`）。
 2. 生成 24 点 HTML → `dist/web/games/24points/play.html`、`library.html`。
 3. 写入/拷贝大厅 `dist/web/index.html`、舒尔特占位 `dist/web/games/schulte/index.html`。
-4. 拷贝 `app/`、`family-product.json`、`deploy` 产物（`INSTALL.txt`、`install.*`、`service.*`、`scripts/`）。
+4. 拷贝 `app/`、`product.json`、`deploy` 产物（`INSTALL.txt`、`install.*`、`service.*`、`scripts/`）。
 5. `validate_manifest.py --dist dist`。
 
 `scripts/pack.bat`：打 `dist_out/family_game_box.zip`，并 `write_package_info.py`。

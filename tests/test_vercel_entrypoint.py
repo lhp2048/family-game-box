@@ -27,4 +27,4 @@ def test_vercel_json_selects_fastapi_and_the_root_entrypoint():
     app_main = (ROOT / "app" / "main.py").read_text(encoding="utf-8")
     assert "\napp = create_app()\n" in app_main
     assert (ROOT / "web" / "index.html").is_file()
-    assert (ROOT / "family-product.json").is_file()
+    assert (ROOT / "product.json").is_file()

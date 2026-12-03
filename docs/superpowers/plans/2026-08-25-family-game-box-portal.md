@@ -24,7 +24,7 @@
 
 | 路径 | 职责 |
 |------|------|
-| `family_game_box/family-product.json` | 门户 manifest |
+| `family_game_box/product.json` | 门户 manifest |
 | `family_game_box/requirements.txt` | fastapi / uvicorn / pytest |
 | `family_game_box/app/__init__.py` | 包标记 |
 | `family_game_box/app/main.py` | FastAPI：health、games、静态挂载 |
@@ -42,7 +42,7 @@
 ### Task 1: Manifest + 依赖 + FastAPI health
 
 **Files:**
-- Create: `family_game_box/family-product.json`
+- Create: `family_game_box/product.json`
 - Create: `family_game_box/requirements.txt`
 - Create: `family_game_box/app/__init__.py`
 - Create: `family_game_box/app/main.py`
@@ -95,7 +95,7 @@ Expected: FAIL（`app.main` 不存在或 import 失败）
 
 - [ ] **Step 3: 实现 manifest、requirements、minimal app**
 
-`family_game_box/family-product.json`：
+`family_game_box/product.json`：
 
 ```json
 {
@@ -113,7 +113,7 @@ Expected: FAIL（`app.main` 不存在或 import 失败）
     "app/main.py",
     "web/index.html",
     "requirements.txt",
-    "family-product.json",
+    "product.json",
     "INSTALL.txt",
     "install.bat",
     "install.sh",
@@ -165,7 +165,7 @@ from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = ROOT / "web"
-MANIFEST_PATH = ROOT / "family-product.json"
+MANIFEST_PATH = ROOT / "product.json"
 
 
 def _load_version() -> str:
@@ -220,7 +220,7 @@ Expected: PASS。若测试期望 `data` 包装而实现是扁平 JSON，则把�
 - [ ] **Step 5: Commit（仅当用户要求）**
 
 ```bash
-git add family_game_box/family-product.json family_game_box/requirements.txt family_game_box/app family_game_box/tests family_game_box/pytest.ini family_game_box/web/index.html
+git add family_game_box/product.json family_game_box/requirements.txt family_game_box/app family_game_box/tests family_game_box/pytest.ini family_game_box/web/index.html
 git commit -m "feat(game_box): add FastAPI health skeleton and manifest"
 ```
 
@@ -439,7 +439,7 @@ def test_lobby_html():
 
 **Interfaces:**
 - Consumes: `generate_html.py --dist`、`generate_quiz.py --dist`；`web/` 源文件
-- Produces: `dist/` 内含 `app/`、`web/`（含 24points + schulte）、`requirements.txt`、`family-product.json`（完整 dist 组装在 Task 5/6 与 deploy 一起完成；本 Task 至少保证游戏 HTML 生成到正确相对路径）
+- Produces: `dist/` 内含 `app/`、`web/`（含 24points + schulte）、`requirements.txt`、`product.json`（完整 dist 组装在 Task 5/6 与 deploy 一起完成；本 Task 至少保证游戏 HTML 生成到正确相对路径）
 
 - [ ] **Step 1: 改 `scripts/build.bat` 生成到 web 游戏目录，并组装完整 dist**
 
@@ -455,13 +455,13 @@ def test_lobby_html():
 ```
 
 4. `copy web\index.html` → `dist\web\index.html`；`copy web\games\schulte\index.html` → `dist\web\games\schulte\`
-5. `xcopy app` → `dist\app`；copy `requirements.txt`、`family-product.json`
+5. `xcopy app` → `dist\app`；copy `requirements.txt`、`product.json`
 6. （deploy 文件在 Task 5 就绪后）copy `deploy\INSTALL.txt` → `dist\INSTALL.txt`；copy `service/install` 与平台脚本到 `dist`（与 cart `scripts\build.bat` 相同结构，但源码目录是 `app` 不是 `src`，静态是 `web` 不是 `static`）
 7. 调用门户校验：
 
 ```bat
 set "PORTAL_SCRIPTS=%ROOT%\..\family_smart_center_web\scripts"
-"%PYTHON%" "%PORTAL_SCRIPTS%\validate_manifest.py" "%ROOT%\family-product.json" --dist "%DIST%"
+"%PYTHON%" "%PORTAL_SCRIPTS%\validate_manifest.py" "%ROOT%\product.json" --dist "%DIST%"
 ```
 
 若 Task 5 尚未完成，本步可先注释 validate，Task 5 结束后再打开。
@@ -607,19 +607,19 @@ set "PYTHON=python"
 if exist "%ROOT%\.venv\Scripts\python.exe" set "PYTHON=%ROOT%\.venv\Scripts\python.exe"
 if exist "C:\Program Files\Python\Python312\python.exe" set "PYTHON=C:\Program Files\Python\Python312\python.exe"
 
-"%PYTHON%" "%PORTAL_SCRIPTS%\bump_manifest_version.py" --manifest "%ROOT%\family-product.json" --dist "%DIST%"
-"%PYTHON%" "%PORTAL_SCRIPTS%\validate_manifest.py" "%ROOT%\family-product.json" --dist "%DIST%"
+"%PYTHON%" "%PORTAL_SCRIPTS%\bump_manifest_version.py" --manifest "%ROOT%\product.json" --dist "%DIST%"
+"%PYTHON%" "%PORTAL_SCRIPTS%\validate_manifest.py" "%ROOT%\product.json" --dist "%DIST%"
 if errorlevel 1 exit /b 1
 
 set "ZIP_NAME=family_game_box.zip"
-for /f "usebackq delims=" %%v in (`"%PYTHON%" -c "import json; print(json.load(open(r'%ROOT%\\family-product.json', encoding='utf-8')).get('zipNameHint', 'family_game_box.zip'))"`) do set "ZIP_NAME=%%v"
+for /f "usebackq delims=" %%v in (`"%PYTHON%" -c "import json; print(json.load(open(r'%ROOT%\\product.json', encoding='utf-8')).get('zipNameHint', 'family_game_box.zip'))"`) do set "ZIP_NAME=%%v"
 
 set "ZIP_FILE=%OUT_DIR%\%ZIP_NAME%"
 if not exist "%OUT_DIR%" mkdir "%OUT_DIR%"
 if exist "%ZIP_FILE%" del /f /q "%ZIP_FILE%"
 
 "%PYTHON%" "%PORTAL_SCRIPTS%\make_zip.py" "%DIST%" "%ZIP_FILE%"
-"%PYTHON%" "%PORTAL_SCRIPTS%\write_package_info.py" --manifest "%ROOT%\family-product.json" --zip "%ZIP_FILE%" --dist "%DIST%" --out-dir "%OUT_DIR%"
+"%PYTHON%" "%PORTAL_SCRIPTS%\write_package_info.py" --manifest "%ROOT%\product.json" --zip "%ZIP_FILE%" --dist "%DIST%" --out-dir "%OUT_DIR%"
 
 echo Packed: %ZIP_FILE%
 endlocal

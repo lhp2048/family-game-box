@@ -5,8 +5,15 @@ import os
 from pathlib import Path
 from typing import Any, Dict
 
+from app.runtime_paths import resolve_family_data_root
+
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data"
+DATA_DIR = resolve_family_data_root(
+    product_id="family_game_box",
+    env_var="FAMILY_GAME_BOX_DATA",
+    install_root=ROOT,
+    legacy_relative="data",
+)
 
 
 class StorageError(RuntimeError):

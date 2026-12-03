@@ -14,7 +14,7 @@
 - 范围 B：壳页 + 游戏首页/选难度；对局布局/玩法不变
 - 气质：深炭绿背景 + 青绿强调；禁止紫粉、奶油纸、报纸风、过亮霓虹
 - 不改 API / 难度配置 / 成绩逻辑
-- 提交在 `feature/lobby-theme`；勿混入无关 `family-product.json` 除非版本 bump 需要
+- 提交在 `feature/lobby-theme`；勿混入无关 `product.json` 除非版本 bump 需要
 - 改游戏生成器后必须重新跑各 `generate*.py` / `schulte/build_page.py`
 
 ## File map

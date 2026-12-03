@@ -33,7 +33,7 @@ cp -R "${FGB_ROOT}/app/." "${FGB_DIST}/app/"
 find "${FGB_DIST}/app" -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
 
 cp "${FGB_ROOT}/requirements.txt" "${FGB_DIST}/requirements.txt"
-cp "${FGB_ROOT}/family-product.json" "${FGB_DIST}/family-product.json"
+cp "${FGB_ROOT}/product.json" "${FGB_DIST}/product.json"
 
 if [[ -f "${FGB_ROOT}/deploy/INSTALL.txt" ]]; then
   cp "${FGB_ROOT}/deploy/INSTALL.txt" "${FGB_DIST}/INSTALL.txt"
@@ -54,7 +54,7 @@ if [[ -f "${FGB_ROOT}/deploy/INSTALL.txt" ]]; then
   if [[ -n "${FGB_PORTAL_SCRIPTS}" ]]; then
     "${FGB_PYTHON}" "${FGB_PORTAL_SCRIPTS}/normalize_shell.py" "${FGB_ROOT}/deploy" "${FGB_DIST}"
     "${FGB_PYTHON}" "${FGB_PORTAL_SCRIPTS}/validate_manifest.py" \
-      "${FGB_ROOT}/family-product.json" --dist "${FGB_DIST}"
+      "${FGB_ROOT}/product.json" --dist "${FGB_DIST}"
   else
     echo "[WARN] Portal scripts not found — skipped normalize_shell / validate_manifest"
   fi

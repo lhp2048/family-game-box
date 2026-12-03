@@ -18,21 +18,21 @@ if [[ -z "${FGB_PORTAL_SCRIPTS}" ]]; then
 fi
 
 "${FGB_PYTHON}" "${FGB_PORTAL_SCRIPTS}/bump_manifest_version.py" \
-  --manifest "${FGB_ROOT}/family-product.json" \
+  --manifest "${FGB_ROOT}/product.json" \
   --dist "${FGB_DIST}"
 
 "${FGB_PYTHON}" "${FGB_PORTAL_SCRIPTS}/validate_manifest.py" \
-  "${FGB_ROOT}/family-product.json" --dist "${FGB_DIST}"
+  "${FGB_ROOT}/product.json" --dist "${FGB_DIST}"
 
 ZIP_NAME="$("${FGB_PYTHON}" "${FGB_PORTAL_SCRIPTS}/read_manifest_field.py" \
-  "${FGB_ROOT}/family-product.json" zipNameHint family_game_box.zip)"
+  "${FGB_ROOT}/product.json" zipNameHint family_game_box.zip)"
 ZIP_FILE="${FGB_OUT_DIR}/${ZIP_NAME}"
 mkdir -p "${FGB_OUT_DIR}"
 rm -f "${ZIP_FILE}"
 
 "${FGB_PYTHON}" "${FGB_PORTAL_SCRIPTS}/make_zip.py" "${FGB_DIST}" "${ZIP_FILE}"
 "${FGB_PYTHON}" "${FGB_PORTAL_SCRIPTS}/write_package_info.py" \
-  --manifest "${FGB_ROOT}/family-product.json" \
+  --manifest "${FGB_ROOT}/product.json" \
   --zip "${ZIP_FILE}" \
   --dist "${FGB_DIST}" \
   --out-dir "${FGB_OUT_DIR}"

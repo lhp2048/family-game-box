@@ -117,7 +117,7 @@ for /d /r "%DIST%\app" %%D in (__pycache__) do @if exist "%%D" rmdir /s /q "%%D"
 
 copy /Y "requirements.txt" "%DIST%\requirements.txt" >nul
 
-copy /Y "family-product.json" "%DIST%\family-product.json" >nul
+copy /Y "product.json" "%DIST%\product.json" >nul
 
 
 
@@ -155,7 +155,7 @@ if exist "%ROOT%\deploy\INSTALL.txt" (
 
   if exist "%PORTAL_SCRIPTS%\validate_manifest.py" (
 
-    "%PYTHON%" "%PORTAL_SCRIPTS%\validate_manifest.py" "%ROOT%\family-product.json" --dist "%DIST%"
+    "%PYTHON%" "%PORTAL_SCRIPTS%\validate_manifest.py" "%ROOT%\product.json" --dist "%DIST%"
 
     if errorlevel 1 exit /b 1
 

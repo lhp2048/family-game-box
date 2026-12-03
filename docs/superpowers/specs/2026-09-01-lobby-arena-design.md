@@ -148,4 +148,4 @@ recent: {
 
 ## 11. 分支
 
-建议在 `feature/lobby-theme` 上继续，或开 `feature/lobby-arena`；勿混入无关 `family-product.json` 版本噪声除非打包需要。
+建议在 `feature/lobby-theme` 上继续，或开 `feature/lobby-arena`；勿混入无关 `product.json` 版本噪声除非打包需要。

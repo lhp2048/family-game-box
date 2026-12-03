@@ -11,7 +11,7 @@
 ## Global Constraints
 
 - Spec: `docs/superpowers/specs/2026-09-01-lobby-arena-design.md`
-- 分支：继续 `feature/lobby-theme`（或另开 `feature/lobby-arena`）；勿提交无关 `family-product.json` 噪声
+- 分支：继续 `feature/lobby-theme`（或另开 `feature/lobby-arena`）；勿提交无关 `product.json` 噪声
 - 挑战榜排序不变：通关优先 → `stagesDone` 降序 → `totalTimeMs` 升序
 - 游戏首页 / 对局 / iframe postMessage 不动
 - 令牌沿用现有深炭绿；禁止紫粉霓虹、奶油纸、报纸风

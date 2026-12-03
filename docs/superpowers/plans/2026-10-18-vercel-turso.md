@@ -1053,7 +1053,7 @@ git commit -m "feat(admin): add the family passphrase switch to the admin page"
 - Create: `index.py`
 - Create: `vercel.json`
 - Create: `.python-version`
-- Modify: `family-product.json` 的 `validateFiles` 不加入这些文件。家里的 zip 校验保持原样。
+- Modify: `product.json` 的 `validateFiles` 不加入这些文件。家里的 zip 校验保持原样。
 
 **Interfaces:**
 - Consumes: `app.main:app`。
